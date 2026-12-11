@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindIt | Password Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login and signup area -->
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <a class="logo" href="#"><span class="logo-mark">F</span> FindIt</a>
+      <p class="small-heading">YOUR PASSWORD SPACE</p>
+      <h1 id="formHeading">Welcome back</h1>
+      <p class="subtext" id="formDescription">Log in to find all your saved accounts.</p>
+
+      <form id="loginForm">
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" type="email" placeholder="name@example.com" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter your password" required>
+        <button class="main-button full-width" type="submit">Log in</button>
+      </form>
+
+      <form id="signupForm" class="hide">
+        <label for="signupName">Full name</label>
+        <input id="signupName" type="text" placeholder="Enter your name" required>
+        <label for="signupEmail">Email address</label>
+        <input id="signupEmail" type="email" placeholder="name@example.com" required>
+        <label for="signupPassword">Create password</label>
+        <input id="signupPassword" type="password" placeholder="At least 6 characters" minlength="6" required>
+        <button class="main-button full-width" type="submit">Create account</button>
+      </form>
+
+      <p class="switch-line" id="switchLine">Don't have an account? <button id="showSignup" class="link-button" type="button">Sign up</button></p>
+      <p class="form-message" id="formMessage"></p>
+      <p class="demo-warning">Student demo project. Use dummy details only — never enter real passwords.</p>
+    </div>
+  </section>
+
+  <!-- Dashboard area -->
+  <div class="dashboard hide" id="dashboard">
+    <aside class="sidebar">
+      <a class="logo" href="#"><span class="logo-mark">F</span> FindIt</a>
+      <p class="sidebar-caption">MENU</p>
+      <div class="menu-item selected">▦ <span>My passwords</span></div>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div class="user-text"><strong id="userName">User</strong><small id="userEmail">user@email.com</small></div>
+        </div>
+        <button class="logout-button" id="logoutButton" type="button">↪ <span>Log out</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="page-header">
+        <div>
+          <p class="small-heading">YOUR PERSONAL SPACE</p>
+          <h1>Password Manager</h1>
+          <p class="subtext">Keep your website accounts organised in one place.</p>
+        </div>
+        <button class="main-button" id="addButton" type="button">＋ Add password</button>
+      </header>
+
+      <section class="summary">
+        <article class="summary-card">
+          <div class="summary-icon blue">▣</div>
+          <div><p>Total saved passwords</p><h2 id="totalPasswords">0</h2></div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-icon green">◎</div>
+          <div><p>Different websites</p><h2 id="totalWebsites">0</h2></div>
+        </article>
+      </section>
+
+      <section class="saved-section">
+        <div class="section-header">
+          <div><h2>Saved accounts</h2><p class="subtext">Your website login details.</p></div>
+          <input class="search-input" id="searchInput" type="search" placeholder="⌕  Search accounts...">
+        </div>
+        <div class="password-list" id="passwordList"></div>
+        <div class="empty-message" id="emptyMessage">
+          <div class="empty-symbol">▣</div>
+          <h3>No accounts found</h3>
+          <p>Add a website account to start using your password manager.</p>
+          <button class="main-button" id="firstAddButton" type="button">＋ Add your first password</button>
+        </div>
+      </section>
+      <footer>FindIt · A simple password manager student project</footer>
+    </main>
+  </div>
+
+  <!-- Add and edit password popup -->
+  <div class="modal-background hide" id="passwordModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div><p class="small-heading">YOUR PASSWORD SPACE</p><h2 id="modalHeading">Add a password</h2></div>
+        <button class="close-button" id="closeModal" type="button">×</button>
+      </div>
+      <form id="passwordForm">
+        <label for="websiteName">Website name</label>
+        <input id="websiteName" type="text" placeholder="e.g. Google" required>
+        <label for="websiteEmail">Username or email</label>
+        <input id="websiteEmail" type="text" placeholder="your username or email" required>
+        <label for="websitePassword">Website password</label>
+        <div class="password-row">
+          <input id="websitePassword" type="password" placeholder="Enter a demo password" required>
+          <button class="light-button" id="showPasswordButton" type="button">Show</button>
+        </div>
+        <div class="modal-buttons">
+          <button class="light-button" id="cancelButton" type="button">Cancel</button>
+          <button class="main-button" id="saveButton" type="submit">Save password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
